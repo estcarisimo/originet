@@ -289,8 +289,12 @@ fn default_cache_dir() -> PyResult<PathBuf> {
         .ok_or_else(|| PyRuntimeError::new_err("no cache directory could be determined; pass cache_dir="))
 }
 
+// The Python module stays `_native` (see `python/originet/__init__.py`). The Rust
+// function cannot use that name: `#[pymodule]` calls it, and clippy's
+// `used_underscore_items` lint rejects a used item whose name starts with `_`.
 #[pymodule]
-fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
+#[pyo3(name = "_native")]
+fn native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<Table>()?;
     module.add_class::<Match>()?;
     module.add("__version__", originet::VERSION)?;

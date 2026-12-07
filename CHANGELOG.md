@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 
 ## [Unreleased]
 
+### Fixed
+- `cargo deny` passes again: `parquet` 60.2.0, `serde_json` 1.0.157, and
+  `pin-project-lite` 0.2.19 clear the patched advisories and the yanked crate,
+  and the unmaintained `chrono` advisory (transitive through arrow/parquet, with
+  no patched release) is ignored.
+- The Python extension module builds under the current stable clippy. The
+  module is still imported as `originet._native`.
+
 ## [1.1.0] - 2026-10-29
 
 Python wheels for Linux with musl, so `pip install originet` works on Alpine without a
