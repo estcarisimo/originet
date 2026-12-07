@@ -7,7 +7,15 @@ all-features = true
 [advisories]
 version = 2
 yanked = "deny"
-ignore = []
+# cargo-deny 0.22 defaults this to "workspace", which would hide chrono (it is
+# not a direct dependency) and then flag the ignore below as unused. Keep the
+# stricter check and ignore that one advisory explicitly.
+unmaintained = "all"
+ignore = [
+  # chrono is unmaintained and has no patched release. It is pulled in only by
+  # the arrow/parquet crates; originet does not call it.
+  { id = "RUSTSEC-2026-0543", reason = "transitive via arrow/parquet; no maintained chrono release exists" },
+]
 
 [licenses]
 version = 2
